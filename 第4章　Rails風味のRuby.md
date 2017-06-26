@@ -372,4 +372,46 @@ irb(main):038:0> { "a" => 100, "b" => 200 }.merge({ "b" => 300 })
 ```
 
 ### CSS、再び
+```
+stylesheet_link_tag 'application', media: 'all',
+                                       'data-turbolinks-track': 'reload'
+```
+上のコードを読み解く
 
+- （）は使用しなくても良い
+- ハッシュが関数呼び出しの最後の引数の場合は、{}を省略できる。
+- 改行と空白を区別しない
+
+`stylesheet_link_tag('application', { media: 'all', 'data-turbolinks-track': 'reload' })`
+- `application`：スタイルシートへのパス
+- `media: 'all', 'data-turbolinks-track': 'reload'`
+  - メディアタイプ
+  - [turbolinks](https://github.com/turbolinks/turbolinks-classic)機能をオンにしている
+<%= %> で囲まれているコードを実行した結果がERbのテンプレートに挿入される
+
+## Rubyにおけるクラス
+多くのオブジェクト指向言語と同様、メソッドをまとめるのにクラスを使用。
+クラスからインスタンスが生成されることでオブジェクトが作成される。
+
+### コンストラクタ
+- リテラルコンストラクタ：`s="foobar"`など、オブジェクトを暗黙で作成する。
+- 名前付きコンストラクタ：`s = String.new("foobar")`のようにクラス名を明示して作成する。
+  - 配列：`a = Array.new([1, 3, 2])`
+  - ハッシュ：`h = Hash.new`（）
+
+- クラスメソッド：クラス自身に対して呼び出されるメソッド（`new`）
+- インスタンスメソッド：インスタンスに対して呼び出すメソッド（`length`）
+
+#### 演習
+```
+irb(main):048:0> a = (1..10)
+=> 1..10
+irb(main):049:0> b = Range.new(1,10)
+=> 1..10
+irb(main):050:0> a == b
+=> true
+```
+
+### クラス継承
+- superclass：**クラス階層**を調べる
+  - `"foo".class.superclass ...`と調べることで階層を辿れる
