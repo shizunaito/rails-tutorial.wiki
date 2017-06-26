@@ -476,5 +476,29 @@ irb(main):049:0> "abcdef".shuffle
 ```
 
 ### コントローラクラス
-- StaticPagesControllerについて
-  - Railsコンソールで作成したりクラス階層を調べたりできる。`controller = StaticPagesController.new`
+- Railsコンソールでローカルで定義したクラスを作成したりクラス階層を調べたりできる。
+  - `controller = StaticPagesController.new`:インスタンスを作成
+  - `controller.home`：コントローラ内のアクションを呼ぶ
+
+![controllerclass](https://github.com/shizunaito/rails-tutorial/wiki/images/controllerclass.png)
+
+### ユーザークラス
+Userクラスを作成する（/example_user.rb）
+
+```
+class User
+  attr_accessor :name, :email # ユーザー名とメールアドレスに対するaccessorを作成
+
+  def initialize(attributes = {}) # User.newで自動的に呼び出されるメソッド
+    @name  = attributes[:name]
+    @email = attributes[:email]
+  end
+
+  def formatted_email
+    "#{@name} <#{@email}>"
+  end
+end
+```
+- accessor：データを取り出すメソッド（`getter`）と代入するメソッド（`setter`）を定義する
+  - @nameと@email（インスタンス変数）にアクセスするためのメソッドが用意される
+  - インスタンス変数をコントローラ内で宣言するだけでビューで使える
