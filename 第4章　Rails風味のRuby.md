@@ -415,3 +415,66 @@ irb(main):050:0> a == b
 ### クラス継承
 - superclass：**クラス階層**を調べる
   - `"foo".class.superclass ...`と調べることで階層を辿れる
+![superclass](https://github.com/shizunaito/rails-tutorial/wiki/images/superclass.png)
+
+ex. Stringクラスを継承して、回文になっているかを確かめるメソッドを持ったクラスを作成する
+```
+>> class Word < String             # WordクラスはStringクラスを継承する
+>>   def palindrome?
+>>     self == self.reverse        # self == reverse と書くことも可能     
+>>   end
+>> end
+```
+このクラスはStringを継承しているので、Stringクラスで使用できる全てのメソッドを使用可能。
+
+#### 演習
+クラスの継承階層
+  - Range < Object < BasicObject
+  - Hash < Object < BasicObject
+  - Symbol < Object < BasicObject
+
+### 組み込みクラスの変更
+組み込みの基本クラスを拡張することができる（**メソッドを自由に追加することができる！**）
+ただし、『真に正当な理由がない限り、組み込みクラスにメソッドを追加することは無作法である』
+
+ex.
+```
+irb(main):030:0> class String
+irb(main):031:1> def palindrome?
+irb(main):032:2> self == reverse
+irb(main):033:2> end
+irb(main):034:1> end
+=> :palindrome?
+irb(main):035:0> "deified".palindrome?
+=> true
+```
+
+- `blank?`：Railsが追加している拡張メソッド
+  - 変数が空白の場合、trueを返す
+  - `nil.blanck?`がtrueになることから、`Object`クラスに追加していることがわかる
+
+#### 演習
+1
+```
+irb(main):039:0> "racecar".palindrome?
+=> true
+irb(main):040:0> "onomatopoeia".palindrome?
+=> false
+irb(main):041:0> "Malayalam".downcase.palindrome?
+=> true
+```
+2
+```
+irb(main):044:0> class String
+irb(main):045:1> def shuffle
+irb(main):046:2> split('').to_a.shuffle.join
+irb(main):047:2> end
+irb(main):048:1> end
+=> :shuffle
+irb(main):049:0> "abcdef".shuffle
+=> "adecbf"
+```
+
+### コントローラクラス
+- StaticPagesControllerについて
+  - Railsコンソールで作成したりクラス階層を調べたりできる。`controller = StaticPagesController.new`
