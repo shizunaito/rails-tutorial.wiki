@@ -502,3 +502,65 @@ end
 - accessor：データを取り出すメソッド（`getter`）と代入するメソッド（`setter`）を定義する
   - @nameと@email（インスタンス変数）にアクセスするためのメソッドが用意される
   - インスタンス変数をコントローラ内で宣言するだけでビューで使える
+
+- `initialize`　：　Railsの特殊メソッド。`User.new`を実行すると呼び出される。
+  - ハッシュを渡すと属性定義済みのユーザーを作成できる。
+```
+irb(main):006:0> user = User.new(name: "Shizuna Ito", email: "aaa@bbb.com")
+=> #<User:0x007fcc061ad158 @name="Shizuna Ito", @email="aaa@bbb.com">
+irb(main):007:0> user.formatted_email
+=> "Shizuna Ito <aaa@bbb.com>"
+```
+
+#### 演習
+1
+コード
+```
+class User
+  attr_accessor :first_name, :last_name, :email
+
+  def initialize(attributes = {})
+    @first_name = attributes[:first_name]
+    @last_name = attributes[:last_name]
+    @email = attributes[:email]
+  end
+
+  def full_name
+    "#{@first_name} #{@last_name}"
+  end
+
+  def formatted_email
+    "#{full_name} <#{@email}>"
+  end
+end
+```
+実行結果
+```
+irb(main):001:0>  require './example_user'
+=> true
+irb(main):002:0> user = User.new(first_name: "Shizuna", last_name: "Ito", email: "aaa@bbb.com")
+=> #<User:0x007fcc09920608 @first_name="Shizuna", @last_name="Ito", @email="aaa@bbb.com">
+irb(main):003:0> user.full_name
+=> "Shizuna Ito"
+irb(main):004:0> user.formatted_email
+=> "Shizuna Ito <aaa@bbb.com>"
+```
+
+2
+コード
+```
+def alphabetical_name
+  "#{@last_name}, #{@first_name}"
+end
+```
+実行結果
+```
+irb(main):003:0> user.alphabetical_name
+=> "Ito, Shizuna"
+```
+
+3
+```
+irb(main):013:0> user.alphabetical_name.split(', ').reverse == user.full_name.split
+=> true
+```
