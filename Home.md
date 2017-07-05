@@ -51,3 +51,8 @@ Welcome to the rails-tutorial wiki!
 1. セッション
 2. ログイン
 3. ログアウト
+
+## 第9章：発展的なログイン機構
+1. Remember me 機能
+2. [Remember me] チェックボックス
+3. [Remember me] のテスト
