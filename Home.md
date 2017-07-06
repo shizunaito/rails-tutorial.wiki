@@ -56,3 +56,9 @@ Welcome to the rails-tutorial wiki!
 1. Remember me 機能
 2. [Remember me] チェックボックス
 3. [Remember me] のテスト
+
+## 第10章：ユーザーの更新・表示・削除
+1. ユーザーを更新する
+2. 認可
+3. すべてのユーザーを表示する
+4. ユーザーを削除する
